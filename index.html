@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Generador de IP</title>
+
+<script src="script.js"></script>
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background: radial-gradient(circle at center,#0b2a45,#061624 80%);
+    color:white;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    padding:20px;
+    background:rgba(5,20,35,0.95);
+    border-bottom:2px solid #00c3ff;
+}
+
+.titulo-contenedor{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+}
+
+.logo{
+    width:70px;
+}
+
+.header h1{
+    margin:0;
+    letter-spacing:2px;
+    color:#00c3ff;
+}
+
+.header p{
+    margin-top:8px;
+    font-size:14px;
+    color:#ccc;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.container{
+    width:95%;
+    margin:20px auto;
+    padding:20px;
+    border:1px solid #00c3ff;
+    background:rgba(15,40,65,0.85);
+}
+
+/* PANEL SUPERIOR */
+.panel-superior{
+    display:grid;
+    grid-template-columns: 40% 60%;
+    gap:20px;
+}
+
+.panel-izq, .panel-der{
+    border:1px solid #00c3ff;
+    padding:20px;
+    background:rgba(10,35,60,0.9);
+}
+
+.section{
+    margin-bottom:20px;
+}
+
+.section h3{
+    color:#ffffff;
+    font-weight:600;
+}
+
+/* BOTONES */
+button{
+    padding:10px 18px;
+    margin:8px;
+    border:1px solid #00c3ff;
+    background:#0e3a5f;
+    color:#fdfdfd;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#00c3ff;
+    color:#240606;
+}
+
+/* INPUTS */
+input{
+    padding:6px;
+    width:60px;
+    text-align:center;
+    border:1px solid #00c3ff;
+    background:#082a47;
+    color:white;
+    outline:none;
+}
+
+/* BOTONES GRANDES */
+.botones-inferiores{
+    display:flex;
+    justify-content:space-around;
+    margin-top:20px;
+}
+
+.botones-inferiores button{
+    width:120px;
+    height:100px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+
+/* PANEL INFERIOR */
+.bottom{
+    margin-top:25px;
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.list-box{
+    width:19%;
+    border:1px solid #00c3ff;
+    padding:12px;
+    background:rgba(10,35,60,0.95);
+    text-align:center;
+}
+
+.list-box h4{
+    color:#ffffff;
+}
+
+.list-box select{
+    width:100%;
+    height:170px;
+    background:#082a47;
+    color:#ffffff;
+    border:1px solid #00d4ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="titulo-contenedor">
+        <!-- CAMBIA LA RUTA POR TU IMAGEN -->
+        <h1>Unidad Educativa "Hispano América"</h1>
+    </div>
+</div>
+
+<div class="container">
+
+<div class="panel-superior">
+
+<!-- PANEL IZQUIERDO -->
+<div class="panel-izq">
+
+<div class="section">
+<h3>CLASE DE IP</h3>
+<button id="cmdclaseA" onclick="cmdclaseA_Click()">
+<img src="img/ClaseA.jpeg" width="70"><br>CLASE A</button>
+<button id="cmdclaseB" onclick="cmdclaseB_Click()">
+<img src="img/claseB.jpeg" width="70"><br>CLASE B</button>
+<button id="cmdclaseC" onclick="cmdclaseC_Click()">
+<img src="img/claseC.jpg" width="70"><br>CLASE C</button>
+</div>
+
+<div class="section">
+<h3>RANGO DE LA IP SELECCIONADA</h3>
+DESDE: <span id="lbldesde"></span><br><br>
+HASTA: <span id="lblhasta"></span>
+</div>
+
+</div>
+
+<!-- PANEL DERECHO -->
+<div class="panel-der">
+
+<div class="section">
+<h3>INGRESE LA DIRECCIÓN IP</h3>
+
+<input type="number" id="txtoct1"> .
+<input type="number" id="txtoct2"> .
+<input type="number" id="txtoct3"> .
+<input type="number" id="txtoct4">
+
+<button id="cmdverificar" onclick="verificarIP()">Verificar IP</button>
+
+<br><br>
+Ingrese el número de subredes:
+<input type="number" id="txtsub">
+</div>
+
+<div class="botones-inferiores">
+
+<button id="cmdgenerar" onclick="cmdgenerar_Click()">
+<img src="img/generar.png" width="120">
+
+</button>
+
+<button id="cmdborrar" onclick="borrar()">
+<img src="img/borrar.png" width="120">
+
+</button>
+
+<button id="cmdsalir" onclick="window.close()">
+<img src="img/salir.png" width="120">
+
+</button>
+
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- PANEL LISTAS -->
+<div class="container bottom">
+
+<div class="list-box">
+<h4>NÚMERO</h4>
+<select id="listIP" multiple></select>
+</div>
+
+<div class="list-box">
+<h4>SUBRED</h4>
+<select id="listdireccionip" multiple></select>
+</div>
+
+<div class="list-box">
+<h4>PRIMERA IP</h4>
+<select id="listMS" multiple></select>
+</div>
+
+<div class="list-box">
+<h4>ÚLTIMA IP</h4>
+<select id="listPE" multiple></select>
+</div>
+
+<div class="list-box">
+<h4>BROADCAST</h4>
+<select id="listbro" multiple></select>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
